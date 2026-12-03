@@ -10,7 +10,7 @@
       "displayName": "CoFellow 使用指南",
       "source": {
         "source": "url",
-        "url": "https://cofellow.liyp.cc/plugins/pkgs/cofellow-guide-0.1.0.zip",
+        "url": "https://xmengnet.github.io/cofellow-marketplace/plugins/pkgs/cofellow-guide-0.1.0.zip",
         "sha256": "92b5ffd5b36e1ea7deef7c49730e66026631cfe77e0dbc7acd00f8db7638d1d2",
         "archiveType": "zip"
       },
@@ -34,7 +34,7 @@
       "displayName": "CoFellow Git 工作流",
       "source": {
         "source": "url",
-        "url": "https://cofellow.liyp.cc/plugins/pkgs/cofellow-git-0.1.0.zip",
+        "url": "https://xmengnet.github.io/cofellow-marketplace/plugins/pkgs/cofellow-git-0.1.0.zip",
         "sha256": "8ada6f06b97cbc52f1543460178340308ed53e3cadb01f8288ea46c5fe117975",
         "archiveType": "zip"
       },
@@ -58,7 +58,7 @@
       "displayName": "CoFellow 代码审查",
       "source": {
         "source": "url",
-        "url": "https://cofellow.liyp.cc/plugins/pkgs/cofellow-review-0.1.0.zip",
+        "url": "https://xmengnet.github.io/cofellow-marketplace/plugins/pkgs/cofellow-review-0.1.0.zip",
         "sha256": "48e3421859426fd55ada11c29e2a8ac6f47749bffb0b80ad518c21cd9c1f430d",
         "archiveType": "zip"
       },
@@ -82,7 +82,7 @@
       "displayName": "CoFellow 项目体检",
       "source": {
         "source": "url",
-        "url": "https://cofellow.liyp.cc/plugins/pkgs/cofellow-project-doctor-0.1.0.zip",
+        "url": "https://xmengnet.github.io/cofellow-marketplace/plugins/pkgs/cofellow-project-doctor-0.1.0.zip",
         "sha256": "46dda0081bffa26ff6f770643b2ae031f9cccf4ae203b79e69adce46ca8f360c",
         "archiveType": "zip"
       },
@@ -106,7 +106,7 @@
       "displayName": "CoFellow 联网搜索",
       "source": {
         "source": "url",
-        "url": "https://cofellow.liyp.cc/plugins/pkgs/cofellow-search-0.1.0.zip",
+        "url": "https://xmengnet.github.io/cofellow-marketplace/plugins/pkgs/cofellow-search-0.1.0.zip",
         "sha256": "f13e5afa4b96f900e26d2a4c0688d140a51871fe2f055c1726e5d5c6ac3d74d1",
         "archiveType": "zip"
       },
@@ -130,7 +130,7 @@
       "displayName": "CoFellow 插件生成器",
       "source": {
         "source": "url",
-        "url": "https://cofellow.liyp.cc/plugins/pkgs/cofellow-plugin-creator-0.1.0.zip",
+        "url": "https://xmengnet.github.io/cofellow-marketplace/plugins/pkgs/cofellow-plugin-creator-0.1.0.zip",
         "sha256": "089e3ddfc44a446f5848de863eee74d13becbe3b110869ea1e856894d1bb7153",
         "archiveType": "zip"
       },
@@ -154,7 +154,7 @@
       "displayName": "CoFellow 技能生成器",
       "source": {
         "source": "url",
-        "url": "https://cofellow.liyp.cc/plugins/pkgs/cofellow-skill-creator-0.1.0.zip",
+        "url": "https://xmengnet.github.io/cofellow-marketplace/plugins/pkgs/cofellow-skill-creator-0.1.0.zip",
         "sha256": "dfeef775ff82a965cd5c431b330a1c217facd3d01108bf3816bbad28f4a7d796",
         "archiveType": "zip"
       },
