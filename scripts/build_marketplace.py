@@ -46,6 +46,15 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def repo_root_path() -> Path:
+    return Path(__file__).resolve().parent.parent
+
+
+def repo_icon_path(rel: str) -> Path:
+    """把配置里的图标相对路径解析到仓库根（只允许 icons/ 下）。"""
+    return repo_root_path() / rel
+
+
 def load_config(path: Path) -> dict:
     try:
         config = json.loads(path.read_text(encoding="utf-8"))
@@ -110,15 +119,53 @@ def build_entry(plugin: dict, packages_dir: Path, out_dir: Path, base_url: str) 
     components = plugin.get("componentTypes") or []
     if components:
         entry["componentTypes"] = list(components)
-    entry["listing"] = {
+
+    # 品牌图标：配置里写相对路径（icons/<name>.png，随仓库托管），构建时
+    # 复制到站点并改成绝对 URL；写绝对 http(s) URL 则表示素材由原发布者托管。
+    icon = str(plugin.get("icon", "")).strip()
+    icon_url = ""
+    if icon:
+        if icon.startswith(("http://", "https://")):
+            icon_url = icon
+        else:
+            rel = Path(icon)
+            if rel.is_absolute() or ".." in rel.parts:
+                raise ConfigError(f"{name}: icon 只能是 icons/ 下的相对路径或绝对 URL")
+            src_icon = repo_icon_path(icon)
+            if not src_icon.is_file():
+                raise ConfigError(f"{name}: 缺少图标 {icon}")
+            dest_icon = out_dir / "plugins" / "icons" / rel.name
+            dest_icon.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src_icon, dest_icon)
+            icon_url = f"{base_url.rstrip('/')}/plugins/icons/{rel.name}"
+        entry["icon"] = icon_url
+
+    # 与官方 ZCode 目录对齐的展示字段：商城详情页直接消费这些键。
+    listing: dict = {
         key: value
         for key, value in {
             "displayName": display,
+            "icon": icon_url,
             "category": entry.get("category", ""),
             "componentTypes": list(components),
+            "homepage": str(plugin.get("homepage", "")).strip(),
+            "repository": str(plugin.get("repository", "")).strip(),
+            "license": str(plugin.get("license", "")).strip(),
         }.items()
         if value
     }
+    # 官方 ZCode 目录用 keywords，CoFellow 客户端两种键都读；两个都写，
+    # 这份目录被任何一端接入都能筛到标签。
+    tags = [str(t).strip() for t in (plugin.get("tags") or []) if str(t).strip()]
+    if tags:
+        entry["keywords"] = tags
+        entry["tags"] = tags
+    example_prompts = [
+        str(p).strip() for p in (plugin.get("examplePrompts") or []) if str(p).strip()
+    ]
+    if example_prompts:
+        listing["examplePrompts"] = example_prompts
+    entry["listing"] = listing
     entry["publisherType"] = str(plugin.get("publisherType", "official"))
     return entry
 
@@ -139,19 +186,46 @@ def validate_names(config: dict, entries: list[dict]) -> None:
 
 
 def render_index(manifest: dict, base_url: str) -> str:
+    featured = set(manifest.get("featured") or [])
     rows = []
     for entry in manifest["plugins"]:
         display = entry.get("displayName") or entry["name"]
         version = entry.get("version", "")
         description = entry.get("description", "")
         download = entry["source"]["url"]
+        icon = entry.get("icon", "")
+        listing = entry.get("listing") or {}
+        tags = entry.get("keywords") or []
+
+        # 有图标画图，没有就画首字母：纯文字列表在浏览器里一眼看不出是哪个插件。
+        if icon:
+            badge = f'<img class="icon" src="{html.escape(icon)}" alt="" loading="lazy" width="48" height="48">'
+        else:
+            initial = next((ch.upper() for ch in display if ch.isalnum()), "?")
+            badge = f'<span class="icon icon-fallback">{html.escape(initial)}</span>'
+
+        links = []
+        for key, label in (("homepage", "官网"), ("repository", "仓库")):
+            href = str(listing.get(key, "")).strip()
+            if href.startswith(("http://", "https://")):
+                links.append(f'<a class="meta-link" href="{html.escape(href)}">{label}</a>')
+        tag_html = "".join(
+            f'<span class="tag">{html.escape(str(t))}</span>' for t in tags[:6]
+        )
+
+        badge_html = '<span class="badge">推荐</span>' if entry["name"] in featured else ""
         rows.append(
-            "<li>"
-            f'<div><span class="name">{html.escape(display)}</span>'
-            f'<span class="version">v{html.escape(version)}</span></div>'
+            f'<li>'
+            f'{badge}'
+            f'<div class="body">'
+            f'<div class="head"><span class="name">{html.escape(display)}</span>'
+            f'<span class="version">v{html.escape(version)}</span>{badge_html}</div>'
             f'<div class="desc">{html.escape(description)}</div>'
-            f'<a href="{html.escape(download)}">下载插件包</a>'
-            "</li>"
+            f'<div class="tags">{tag_html}</div>'
+            f'<div class="links"><a class="download" href="{html.escape(download)}">下载插件包</a>'
+            f'{"".join(links)}</div>'
+            f'</div>'
+            f'</li>'
         )
     catalog_url = f"{base_url.rstrip('/')}/plugins/marketplace.json"
     return f"""<!doctype html>
@@ -168,10 +242,24 @@ def render_index(manifest: dict, base_url: str) -> str:
   p.lead {{ margin: 0 0 28px; opacity: .72; }}
   code {{ padding: 2px 6px; border-radius: 6px; background: rgba(127,127,127,.16); word-break: break-all; }}
   ul {{ list-style: none; padding: 0; display: grid; gap: 12px; }}
-  li {{ border: 1px solid rgba(127,127,127,.28); border-radius: 12px; padding: 14px 16px; }}
+  li {{ border: 1px solid rgba(127,127,127,.28); border-radius: 14px; padding: 14px 16px;
+        display: flex; gap: 14px; align-items: flex-start; }}
+  .body {{ min-width: 0; flex: 1; }}
+  .icon {{ width: 48px; height: 48px; border-radius: 12px; flex: none; object-fit: cover;
+           border: 1px solid rgba(127,127,127,.22); }}
+  .icon-fallback {{ display: inline-flex; align-items: center; justify-content: center;
+                    font-weight: 600; font-size: 20px; background: rgba(127,127,127,.16); }}
+  .head {{ display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }}
   .name {{ font-weight: 600; }}
-  .version {{ opacity: .6; font-size: 13px; margin-left: 8px; }}
-  .desc {{ margin: 6px 0 10px; opacity: .78; font-size: 14px; }}
+  .version {{ opacity: .6; font-size: 13px; }}
+  .badge {{ font-size: 12px; padding: 1px 8px; border-radius: 999px;
+            background: rgba(124,156,255,.22); color: #5878e0; }}
+  .desc {{ margin: 6px 0 8px; opacity: .78; font-size: 14px; }}
+  .tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }}
+  .tag {{ font-size: 12px; padding: 1px 8px; border-radius: 999px;
+          background: rgba(127,127,127,.14); opacity: .85; }}
+  .links {{ display: flex; gap: 14px; font-size: 14px; }}
+  .meta-link {{ opacity: .7; }}
   a {{ color: inherit; }}
 </style>
 </head>
@@ -208,6 +296,23 @@ def build(repo_root: Path, out_dir: Path, base_url: str) -> dict:
         raise ConfigError(
             "packages/ 里有未登记的包（请在配置中登记或删除）: " + ", ".join(unreferenced)
         )
+
+    # 图标同样不允许死文件：icons/ 里的每张图都必须被某个条目引用，
+    # 否则站点会带上一份没人用的素材（也无法判断它是不是忘了登记）。
+    icons_dir = repo_root / "icons"
+    referenced_icons = {
+        Path(str(p["icon"])).name
+        for p in config["plugins"]
+        if p.get("icon") and not str(p["icon"]).startswith(("http://", "https://"))
+    }
+    if icons_dir.is_dir():
+        orphan_icons = sorted(
+            path.name for path in icons_dir.glob("*.png") if path.name not in referenced_icons
+        )
+        if orphan_icons:
+            raise ConfigError(
+                "icons/ 里有未登记的图标（请在配置中登记或删除）: " + ", ".join(orphan_icons)
+            )
 
     manifest = {
         "name": config["name"],

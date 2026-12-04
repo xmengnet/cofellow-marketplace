@@ -21,7 +21,20 @@
         "skill"
       ],
       "publisherType": "official",
-      "package": "cofellow-guide-0.1.0.zip"
+      "package": "cofellow-guide-0.1.0.zip",
+      "icon": "icons/cofellow-guide.png",
+      "homepage": "https://github.com/xmengnet/cofellow-marketplace",
+      "tags": [
+        "docs",
+        "guide",
+        "diagnostics",
+        "mcp",
+        "hooks"
+      ],
+      "examplePrompts": [
+        "解释一下 CoFellow 的技能优先级",
+        "我的 MCP 服务器为什么连不上"
+      ]
     },
     {
       "name": "cofellow-git",
@@ -33,7 +46,20 @@
         "skill"
       ],
       "publisherType": "official",
-      "package": "cofellow-git-0.1.0.zip"
+      "package": "cofellow-git-0.1.0.zip",
+      "icon": "icons/cofellow-git.png",
+      "homepage": "https://github.com/xmengnet/cofellow-marketplace",
+      "tags": [
+        "git",
+        "commit",
+        "branch",
+        "worktree",
+        "rollback"
+      ],
+      "examplePrompts": [
+        "帮我把这些改动整理成规范的提交",
+        "清理一下已合并的分支"
+      ]
     },
     {
       "name": "cofellow-review",
@@ -45,7 +71,19 @@
         "skill"
       ],
       "publisherType": "official",
-      "package": "cofellow-review-0.1.0.zip"
+      "package": "cofellow-review-0.1.0.zip",
+      "icon": "icons/cofellow-review.png",
+      "homepage": "https://github.com/xmengnet/cofellow-marketplace",
+      "tags": [
+        "review",
+        "code-quality",
+        "concurrency",
+        "tests"
+      ],
+      "examplePrompts": [
+        "审查一下当前改动有没有问题",
+        "这个 diff 能不能合"
+      ]
     },
     {
       "name": "cofellow-project-doctor",
@@ -57,7 +95,19 @@
         "skill"
       ],
       "publisherType": "official",
-      "package": "cofellow-project-doctor-0.1.0.zip"
+      "package": "cofellow-project-doctor-0.1.0.zip",
+      "icon": "icons/cofellow-project-doctor.png",
+      "homepage": "https://github.com/xmengnet/cofellow-marketplace",
+      "tags": [
+        "health-check",
+        "build",
+        "tests",
+        "toolchain"
+      ],
+      "examplePrompts": [
+        "给这个项目做一次体检",
+        "为什么构建过不去"
+      ]
     },
     {
       "name": "cofellow-search",
@@ -69,7 +119,19 @@
         "skill"
       ],
       "publisherType": "official",
-      "package": "cofellow-search-0.1.0.zip"
+      "package": "cofellow-search-0.1.0.zip",
+      "icon": "icons/cofellow-search.png",
+      "homepage": "https://github.com/xmengnet/cofellow-marketplace",
+      "tags": [
+        "search",
+        "web",
+        "news",
+        "docs"
+      ],
+      "examplePrompts": [
+        "搜一下这个库的最新版本",
+        "查一下这条新闻的出处"
+      ]
     },
     {
       "name": "cofellow-plugin-creator",
@@ -81,7 +143,18 @@
         "skill"
       ],
       "publisherType": "official",
-      "package": "cofellow-plugin-creator-0.1.0.zip"
+      "package": "cofellow-plugin-creator-0.1.0.zip",
+      "icon": "icons/cofellow-plugin-creator.png",
+      "homepage": "https://github.com/xmengnet/cofellow-marketplace",
+      "tags": [
+        "plugin",
+        "scaffold",
+        "marketplace"
+      ],
+      "examplePrompts": [
+        "帮我创建一个插件",
+        "怎么用本地市场测试插件"
+      ]
     },
     {
       "name": "cofellow-skill-creator",
@@ -93,7 +166,18 @@
         "skill"
       ],
       "publisherType": "official",
-      "package": "cofellow-skill-creator-0.1.0.zip"
+      "package": "cofellow-skill-creator-0.1.0.zip",
+      "icon": "icons/cofellow-skill-creator.png",
+      "homepage": "https://github.com/xmengnet/cofellow-marketplace",
+      "tags": [
+        "skill",
+        "workflow",
+        "prompt"
+      ],
+      "examplePrompts": [
+        "把这个重复流程固化成技能",
+        "我的技能为什么不触发"
+      ]
     },
     {
       "name": "github",
@@ -106,7 +190,18 @@
       ],
       "publisherType": "official",
       "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/github/0.1.4/plugin.zip",
-      "sha256": "cf6b899331709398421b670e61f6cb2cb2aaefc31fae95330da66a9cfecdc8fe"
+      "sha256": "cf6b899331709398421b670e61f6cb2cb2aaefc31fae95330da66a9cfecdc8fe",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/github/icon.png",
+      "homepage": "https://cli.github.com",
+      "repository": "https://github.com/cli/cli",
+      "license": "MIT",
+      "tags": [
+        "git",
+        "pull-request",
+        "issue",
+        "release",
+        "actions"
+      ]
     },
     {
       "name": "gitlab",
@@ -119,7 +214,15 @@
       ],
       "publisherType": "official",
       "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/gitlab/0.1.3/plugin.zip",
-      "sha256": "398816e8782b1aa40b8f1f920805242c3a8688764c3073ef4576f0ae1d602c8a"
+      "sha256": "398816e8782b1aa40b8f1f920805242c3a8688764c3073ef4576f0ae1d602c8a",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/gitlab/icon.png",
+      "homepage": "https://gitlab.com",
+      "tags": [
+        "gitlab",
+        "merge-request",
+        "ci",
+        "pipeline"
+      ]
     },
     {
       "name": "obsidian",
@@ -132,7 +235,15 @@
       ],
       "publisherType": "official",
       "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/obsidian/0.1.2/plugin.zip",
-      "sha256": "16ce018f2249ba4f6f4ff838dd964f0bfcdcd730118cca49242259e39eb60a3f"
+      "sha256": "16ce018f2249ba4f6f4ff838dd964f0bfcdcd730118cca49242259e39eb60a3f",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/obsidian/icon.png",
+      "homepage": "https://obsidian.md",
+      "tags": [
+        "notes",
+        "markdown",
+        "canvas",
+        "knowledge-base"
+      ]
     }
   ]
 }
