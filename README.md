@@ -26,7 +26,10 @@ GitHub Actions 会自动构建站点并部署到 GitHub Pages。
       "description": "……",
       "componentTypes": ["skill"],
       "publisherType": "official",
-      "package": "cofellow-git-0.1.0.zip"       // packages/ 下的包，CI 计算 SHA256
+      "package": "cofellow-git-0.1.0.zip",      // packages/ 下的包，CI 计算 SHA256
+      "icon": "icons/cofellow-git.png",          // icons/ 下的图，或外部绝对 URL
+      "homepage": "https://example.com",
+      "tags": ["git", "commit", "branch"]        // 商店搜索与展示用
     },
     {
       "name": "github",
@@ -48,6 +51,13 @@ GitHub Actions 会自动构建站点并部署到 GitHub Pages。
 - **外部托管**：配置里写 `url` 与 `sha256`，构建只登记地址，不下载第三方包。
 - 包文件名、配置版本、`name` 三者必须一致；`packages/` 里不允许有未登记的包，
   否则构建失败——避免发布死文件或版本漂移。
+- **图标**：`icon` 写仓库内的 `icons/<name>.png` 时，构建会把它复制到站点
+  `plugins/icons/` 并改写成绝对 URL；写 `https://…` 则只登记地址、不搬运素材。
+  `icons/` 同样不允许有未登记的图，否则构建失败。
+- **展示字段**：`homepage` / `repository` / `license` / `tags` / `examplePrompts`
+  会同时写进条目顶层与 `listing`——官方 ZCode 目录读顶层，CoFellow 客户端读
+  `listing`，两端接同一份目录都能显示。
+- `tags` 会同时输出 `keywords` 与 `tags` 两个键：官方目录用 `keywords`。
 
 ## 本地预览
 
